@@ -1,0 +1,70 @@
+/* assets/css/tokens.css — design tokens (cores, tipografia, espaçamentos).
+   Troque aqui para mudar a identidade visual da trilha inteira. */
+
+:root {
+  /* Superfícies e texto */
+  --bg: #f6f5fb;
+  --bg-2: #eeecf7;
+  --surface: #ffffff;
+  --ink: #1d1a2e;
+  --ink-2: #3b3754;
+  --muted: #625e7a;
+  --line: #e4e1ef;
+  --line-2: #d3cfe3;
+
+  /* Marca */
+  --brand: #5b21b6;
+  --brand-2: #7c3aed;
+  --brand-soft: #ede9fe;
+
+  /* Jogadores */
+  --a: #2563eb;
+  --a-dark: #1d4ed8;
+  --a-soft: #dbeafe;
+  --b: #db2777;
+  --b-dark: #be185d;
+  --b-soft: #fce7f3;
+
+  /* Equilíbrio / estados */
+  --nash: #d97706;
+  --nash-ring: #f59e0b;
+  --nash-soft: #fef3c7;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --warn-soft: #fff7ed;
+
+  /* Tipografia */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Nunito", "Inter", system-ui, sans-serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.15rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: clamp(1.7rem, 2.6vw, 2.2rem);
+  --fs-3xl: clamp(2.1rem, 4.4vw, 3.3rem);
+
+  /* Forma */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --shadow-sm: 0 1px 2px rgba(29, 26, 46, 0.06), 0 1px 3px rgba(29, 26, 46, 0.05);
+  --shadow-md: 0 4px 14px rgba(29, 26, 46, 0.08), 0 1px 3px rgba(29, 26, 46, 0.05);
+  --shadow-lg: 0 18px 40px rgba(46, 16, 101, 0.14);
+
+  /* Layout */
+  --container: 1240px;
+  --header-h: 64px;
+  --gap: clamp(1rem, 2vw, 1.5rem);
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 300ms;
+
+  /* Cor do módulo atual (sobrescrita por página) */
+  --mc: var(--brand-2);
+}

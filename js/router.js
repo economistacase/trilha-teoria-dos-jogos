@@ -1,0 +1,52 @@
+// js/router.js — Rotas por hash (funcionam no GitHub Pages sem configuração).
+//   #/                     → trilha
+//   #/modulo/:id           → próxima etapa do módulo
+//   #/modulo/:id/:n        → etapa n (1, 2, 3…)
+//   #/modulo/:id/fim       → módulo concluído
+//   #/conquistas           → conquistas e ajustes
+
+import { renderHome } from "./pages/home.js";
+import { renderModule } from "./pages/module.js";
+import { renderProfile } from "./pages/profile.js";
+
+export function createRouter(outlet, { onRoute } = {}) {
+  let lastPath = null;
+
+  function navigate(hash, replace = false) {
+    if (replace) {
+      history.replaceState(null, "", hash);
+      render();
+    } else if (location.hash === hash) {
+      render();
+    } else {
+      location.hash = hash;
+    }
+  }
+
+  function render() {
+    const path = location.hash.replace(/^#/, "") || "/";
+    const parts = path.split("/").filter(Boolean);
+    let view;
+    try {
+      if (parts[0] === "modulo" && parts[1]) view = renderModule(parts[1], parts[2], navigate);
+      else if (parts[0] === "conquistas") view = renderProfile(navigate);
+      else view = renderHome();
+    } catch (err) {
+      console.error(err);
+      view = document.createElement("p");
+      view.className = "callout callout--warning";
+      view.textContent = "Algo deu errado ao abrir esta página. Volte para a trilha e tente novamente.";
+    }
+    if (!view) return; // a página redirecionou
+    outlet.replaceChildren(view);
+    if (path !== lastPath) {
+      window.scrollTo({ top: 0 });
+      outlet.focus({ preventScroll: true });
+    }
+    lastPath = path;
+    onRoute?.(parts);
+  }
+
+  window.addEventListener("hashchange", render);
+  return { navigate, render, refresh: render };
+}

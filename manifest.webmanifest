@@ -1,0 +1,12 @@
+{
+  "name": "Trilha de Teoria dos Jogos",
+  "short_name": "Teoria dos Jogos",
+  "description": "Aprenda Teoria dos Jogos jogando: simulações, matrizes interativas e quizzes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5fb",
+  "theme_color": "#5b21b6",
+  "lang": "pt-BR",
+  "icons": [{ "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
