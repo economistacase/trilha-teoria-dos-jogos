@@ -7,6 +7,8 @@ import { getCaseById } from "../../data/cases.js";
 import { store } from "../core/store.js";
 import { moduleProgress, overallProgress, currentRank } from "../core/trail.js";
 import { toast } from "../ui/toast.js";
+import { getProfile, forgetProfile } from "../core/registration.js";
+import { createRegistrationForm } from "./register.js";
 
 export function renderProfile(navigate) {
   const { rank, next } = currentRank();
@@ -55,6 +57,8 @@ export function renderProfile(navigate) {
         );
       })
     ),
+    h("h2", { class: "section-title" }, "Seu cadastro"),
+    profilePanel(navigate),
     h("h2", { class: "section-title" }, "Ajustes"),
     h("div", { class: "panel settings" },
       h("label", { class: "switch" },
@@ -80,4 +84,45 @@ export function renderProfile(navigate) {
       }, "Apagar meu progresso")
     )
   );
+}
+
+function profilePanel(navigate) {
+  const p = getProfile();
+  const panel = h("div", { class: "panel" });
+  if (!p) return h("p", { class: "muted" }, "Cadastro não exigido nesta versão.");
+
+  const row = (label, value) => value && h("div", { class: "data-row" }, h("dt", null, label), h("dd", null, value));
+  const view = () => {
+    panel.replaceChildren(
+      h("dl", { class: "data-list" },
+        [row("Nome", p.nome), row("E-mail", p.email), row("Formação", p.formacao), row("Área", p.area), row("Ocupação", p.ocupacao),
+         row("Instituição", p.instituicao), row("Cidade/UF", p.cidade), row("Novidades por e-mail", p.novidades ? "Sim" : "Não")].filter(Boolean)
+      ),
+      h("div", { class: "btn-row" },
+        h("button", { type: "button", class: "btn btn--secondary", onClick: edit }, "Editar cadastro"),
+        h("button", {
+          type: "button",
+          class: "btn btn--ghost",
+          onClick: async () => {
+            if (!confirm("Remover seu cadastro deste navegador? Você precisará se cadastrar de novo para acessar a trilha.")) return;
+            await forgetProfile();
+            navigate("#/");
+          }
+        }, "Sair deste navegador")
+      )
+    );
+  };
+  const edit = () => {
+    panel.replaceChildren(
+      createRegistrationForm({
+        update: true,
+        onSaved: () => {
+          toast({ icon: "✅", title: "Cadastro atualizado" });
+          navigate("#/conquistas");
+        }
+      })
+    );
+  };
+  view();
+  return panel;
 }

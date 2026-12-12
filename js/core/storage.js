@@ -3,30 +3,34 @@
 // (ex.: Capacitor), basta trocar a implementação por @capacitor/preferences —
 // a interface já é assíncrona (load/save/clear retornam Promises).
 
-const KEY = "tdj-trilha:progress";
+export const KEYS = {
+  progress: "tdj-trilha:progress",
+  profile: "tdj-trilha:profile",
+  outbox: "tdj-trilha:outbox"
+};
 
 export const storage = {
-  async load() {
+  async load(key = KEYS.progress) {
     try {
-      const raw = globalThis.localStorage?.getItem(KEY);
+      const raw = globalThis.localStorage?.getItem(key);
       return raw ? JSON.parse(raw) : null;
     } catch (err) {
-      console.warn("[storage] Não foi possível ler o progresso salvo:", err);
+      console.warn("[storage] Não foi possível ler dados salvos:", err);
       return null;
     }
   },
 
-  async save(data) {
+  async save(data, key = KEYS.progress) {
     try {
-      globalThis.localStorage?.setItem(KEY, JSON.stringify(data));
+      globalThis.localStorage?.setItem(key, JSON.stringify(data));
     } catch (err) {
-      console.warn("[storage] Não foi possível salvar o progresso:", err);
+      console.warn("[storage] Não foi possível salvar:", err);
     }
   },
 
-  async clear() {
+  async clear(key = KEYS.progress) {
     try {
-      globalThis.localStorage?.removeItem(KEY);
+      globalThis.localStorage?.removeItem(key);
     } catch {
       /* sem armazenamento disponível */
     }

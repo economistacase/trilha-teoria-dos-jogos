@@ -8,6 +8,9 @@
 import { renderHome } from "./pages/home.js";
 import { renderModule } from "./pages/module.js";
 import { renderProfile } from "./pages/profile.js";
+import { renderRegister } from "./pages/register.js";
+import { isRegistered, firstName } from "./core/registration.js";
+import { toast } from "./ui/toast.js";
 
 export function createRouter(outlet, { onRoute } = {}) {
   let lastPath = null;
@@ -28,7 +31,14 @@ export function createRouter(outlet, { onRoute } = {}) {
     const parts = path.split("/").filter(Boolean);
     let view;
     try {
-      if (parts[0] === "modulo" && parts[1]) view = renderModule(parts[1], parts[2], navigate);
+      if (!isRegistered()) {
+        // Portão de cadastro: qualquer rota mostra o formulário; depois segue para a rota pedida.
+        view = renderRegister(() => {
+          toast({ icon: "👋", title: `Bem-vindo(a), ${firstName()}!`, text: "Cadastro concluído. Boa trilha!" });
+          lastPath = null;
+          render();
+        });
+      } else if (parts[0] === "modulo" && parts[1]) view = renderModule(parts[1], parts[2], navigate);
       else if (parts[0] === "conquistas") view = renderProfile(navigate);
       else view = renderHome();
     } catch (err) {

@@ -5,6 +5,7 @@
 import { modules } from "../../data/modules.js";
 import { ranks } from "../../data/achievements.js";
 import { store } from "./store.js";
+import { track } from "./registration.js";
 
 export function moduleIndex(moduleId) {
   return modules.findIndex((m) => m.id === moduleId);
@@ -77,10 +78,15 @@ export function completeStep(mod, stepIndex) {
   store.unlockAchievement("primeiro-passo");
 
   const moduleJustCompleted = !wasModuleComplete && isModuleComplete(mod);
-  if (moduleJustCompleted) store.unlockAchievement(mod.id);
+  if (moduleJustCompleted) {
+    store.unlockAchievement(mod.id);
+    track("modulo_concluido", `Módulo ${mod.number}: ${mod.title}`, store.state.points);
+  }
 
   const trailComplete = modules.every(isModuleComplete);
-  if (trailComplete) store.unlockAchievement("mestre-dos-jogos");
+  if (trailComplete && store.unlockAchievement("mestre-dos-jogos")) {
+    track("trilha_concluida", "Todos os módulos", store.state.points);
+  }
 
   return { moduleJustCompleted, trailJustCompleted: moduleJustCompleted && trailComplete };
 }

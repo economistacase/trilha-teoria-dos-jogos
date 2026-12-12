@@ -7,6 +7,7 @@ import { createPayoffMatrix } from "./payoffMatrix.js";
 import { createQuiz } from "./quiz.js";
 import { createVideoList } from "./videoCard.js";
 import { store } from "../core/store.js";
+import { track } from "../core/registration.js";
 import { loadSim } from "../sims/index.js";
 import { getMatrixById } from "../../data/matrices.js";
 import { quizzesByModule } from "../../data/quizzes.js";
@@ -86,6 +87,7 @@ export function renderBlock(block, req) {
             store,
             complete: (result) => {
               store.completeSim(block.id, result);
+              if (block.id === "final-challenge" && result?.profileTitle) track("desafio_final", result.profileTitle, store.state.points);
               done();
             }
           });

@@ -6,11 +6,13 @@ import { store } from "./core/store.js";
 import { overallProgress, currentRank } from "./core/trail.js";
 import { achievements } from "../data/achievements.js";
 import { createRouter } from "./router.js";
+import { initRegistration, firstName } from "./core/registration.js";
 
 function buildHeader() {
   const points = h("strong", null, "0");
   const medals = h("strong", null, "0");
   const rank = h("span", { class: "pill-rank" });
+  const hello = h("span", { class: "pill pill-hello" });
   const bar = h("i");
   const navLinks = {
     trail: h("a", { href: "#/", class: "nav-link" }, "Trilha"),
@@ -25,6 +27,7 @@ function buildHeader() {
       ),
       h("nav", { class: "app-nav", "aria-label": "Principal" }, navLinks.trail, navLinks.profile),
       h("a", { class: "pills", href: "#/conquistas", "aria-label": "Pontos e medalhas" },
+        hello,
         h("span", { class: "pill" }, "⭐ ", points),
         h("span", { class: "pill" }, "🏅 ", medals),
         rank
@@ -38,11 +41,15 @@ function buildHeader() {
     points.textContent = String(store.state.points);
     medals.textContent = `${Object.keys(store.state.achievements).length}/${achievements.length}`;
     rank.textContent = currentRank().rank.title;
+    const name = firstName();
+    hello.textContent = name ? `👋 ${name}` : "";
+    hello.hidden = !name;
     bar.style.width = pct(o.ratio);
     header.querySelector(".app-progress").setAttribute("aria-valuenow", String(Math.round(o.ratio * 100)));
   }
 
   function setActive(parts) {
+    update();
     navLinks.trail.classList.toggle("is-active", parts[0] !== "conquistas");
     navLinks.profile.classList.toggle("is-active", parts[0] === "conquistas");
   }
@@ -51,7 +58,7 @@ function buildHeader() {
 }
 
 async function boot() {
-  await store.init();
+  await Promise.all([store.init(), initRegistration()]);
   const ui = buildHeader();
   const outlet = document.getElementById("app");
   document.body.prepend(ui.header);

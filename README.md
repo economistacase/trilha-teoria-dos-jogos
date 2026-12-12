@@ -53,7 +53,9 @@ npx serve .
 │   │   ├── components.css  # botões, matriz de payoff, quiz, vídeos, avisos
 │   │   └── sims.css        # elementos das simulações
 │   └── img/icon.svg
+├── integracoes/google-sheets/Codigo.gs  # script que grava os cadastros na sua planilha
 ├── data/                   # ✏️ TODO O CONTEÚDO EDITÁVEL FICA AQUI
+│   ├── config.js           # cadastro: URL da planilha, opções dos campos
 │   ├── modules.js          # módulos, etapas e textos de cada etapa
 │   ├── videos.js           # links dos vídeos (YouTube)
 │   ├── matrices.js         # matrizes de payoff
@@ -66,6 +68,7 @@ npx serve .
     ├── router.js           # rotas por hash (#/modulo/modulo1/2)
     ├── core/               # lógica pura, SEM interface (reaproveitável em app)
     │   ├── storage.js      # persistência (localStorage → trocável)
+    │   ├── registration.js # cadastro e envio de eventos para a planilha
     │   ├── store.js        # estado do progresso + eventos
     │   ├── trail.js        # regras de desbloqueio e progresso
     │   └── gameTheory.js   # melhores respostas, Nash, estratégia mista, indução reversa
@@ -137,6 +140,44 @@ Ajuste números (rodadas, chances da IA, payoffs, estoque do lago, carros do fei
 ### 🏅 Medalhas e pontuação — `data/achievements.js`
 
 > Os textos aceitam HTML simples (`<strong>`, `<em>`). Como são inseridos diretamente na página, use apenas conteúdo próprio e confiável.
+
+---
+
+## Cadastro de usuários (planilha Google)
+
+Antes de acessar a trilha, cada pessoa preenche um cadastro: **nome, e-mail, formação, área, ocupação** (obrigatórios), **instituição, cidade/UF, como conheceu** (opcionais), aceite de novidades e o **consentimento LGPD** (obrigatório). O cadastro aparece uma vez por navegador.
+
+Os dados vão para uma **planilha Google sua**, em duas abas criadas automaticamente:
+
+| Aba | O que registra |
+|---|---|
+| **Cadastros** | uma linha por cadastro (e por atualização de cadastro) |
+| **Progresso** | módulo concluído, trilha concluída e o Perfil Estratégico do Desafio Final, com a pontuação |
+
+### Ligar a planilha (uma vez, ~5 minutos)
+
+1. Crie uma planilha nova no [Google Sheets](https://sheets.new) (ex.: “Trilha – Cadastros”).
+2. No menu da planilha: **Extensões → Apps Script**.
+3. Apague o código de exemplo e cole todo o conteúdo de [`integracoes/google-sheets/Codigo.gs`](integracoes/google-sheets/Codigo.gs). Clique em 💾 **Salvar**.
+4. Clique em **Implantar → Nova implantação**. Na engrenagem ⚙️, escolha **App da Web** e configure:
+   - **Executar como:** *Eu*
+   - **Quem pode acessar:** *Qualquer pessoa*
+5. Clique em **Implantar** e autorize com sua conta Google. Se aparecer “O Google não verificou este app”, clique em **Avançado → Acessar (não seguro)**. É o seu próprio script.
+6. Copie a **URL do app da Web** (termina em `/exec`) e cole em [`data/config.js`](data/config.js):
+   ```js
+   endpoint: "https://script.google.com/macros/s/XXXXXXXX/exec",
+   ```
+7. Publique (`git add . && git commit -m "Liga cadastro" && git push`). Faça um cadastro de teste no site; a linha aparece na aba **Cadastros** em segundos.
+
+> Se você alterar o `Codigo.gs` depois, use **Implantar → Gerenciar implantações → Editar → Nova versão**. Assim a URL continua a mesma.
+
+### Observações
+
+- **Enquanto `endpoint` estiver vazio**, o cadastro funciona normalmente, mas fica só no navegador da pessoa e nada é enviado.
+- Em `data/config.js` você também pode desligar o cadastro (`required: false`), desligar o registro de progresso (`trackProgress: false`), informar um e-mail de contato para pedidos de exclusão (`contactEmail`) e editar as opções das listas.
+- A pessoa pode ver e editar os próprios dados na página **Conquistas → Seu cadastro**.
+- É um “portão leve”: como o site é estático, quem tiver conhecimento técnico consegue pular o cadastro. Para saber quem acessa, isso é suficiente. Pelo mesmo motivo, a URL do script fica visível no código, e alguém poderia enviar dados falsos para a planilha. O script limita o tamanho dos textos e neutraliza fórmulas.
+- **LGPD:** o formulário pede consentimento explícito e exibe um aviso de privacidade. Guarde a planilha com acesso restrito e atenda pedidos de exclusão quando receber.
 
 ---
 
