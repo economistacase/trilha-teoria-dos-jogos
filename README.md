@@ -151,7 +151,7 @@ Os dados vão para uma **planilha Google sua**, em duas abas criadas automaticam
 
 | Aba | O que registra |
 |---|---|
-| **Cadastros** | uma linha por cadastro (e por atualização de cadastro) |
+| **Cadastros** | **uma linha por pessoa (e-mail)**. Se a pessoa se cadastrar de novo (após sair ou em outro aparelho) ou editar os dados, a linha dela é atualizada. As colunas “Última atualização”, “Nº de envios” e “Outros IDs” mostram o histórico. |
 | **Progresso** | módulo concluído, trilha concluída e o Perfil Estratégico do Desafio Final, com a pontuação |
 
 ### Ligar a planilha (uma vez, ~5 minutos)
@@ -168,6 +168,10 @@ Os dados vão para uma **planilha Google sua**, em duas abas criadas automaticam
    endpoint: "https://script.google.com/macros/s/XXXXXXXX/exec",
    ```
 7. Publique (`git add . && git commit -m "Liga cadastro" && git push`). Faça um cadastro de teste no site; a linha aparece na aba **Cadastros** em segundos.
+
+> **Atualizar o script** (ex.: depois de uma melhoria no `Codigo.gs`): no Apps Script, substitua todo o código pelo novo e salve. Depois vá em **Implantar → Gerenciar implantações → ✏️ Editar → Versão: “Nova versão” → Implantar**. A URL continua a mesma, então não é preciso mexer no site.
+>
+> **Juntar cadastros duplicados antigos:** no editor do Apps Script, escolha a função `mesclarDuplicados` na lista do topo e clique em **▶ Executar** (uma vez só). Ela mantém uma linha por e-mail, com os dados mais recentes.
 
 > Se você alterar o `Codigo.gs` depois, use **Implantar → Gerenciar implantações → Editar → Nova versão**. Assim a URL continua a mesma.
 
