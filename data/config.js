@@ -15,7 +15,7 @@ export const config = {
     trackProgress: true,
 
     // E-mail (opcional) exibido no aviso de privacidade para pedidos de exclusão de dados.
-    contactEmail: ""
+    contactEmail: "economistacase@gmail.com"
   }
 };
 
