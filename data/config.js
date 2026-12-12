@@ -9,7 +9,7 @@ export const config = {
     // URL do "App da Web" do Google Apps Script que grava na sua planilha.
     // Passo a passo no README (seção "Cadastro de usuários").
     // Enquanto estiver vazia, o cadastro funciona só no navegador e NADA é enviado.
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbxbp5h2VopFyCeNRFLDFiC1NYWdDs23lyOIAlPooNKGyJZQ26lq3ERqZ7n9NLvrCoNMxA/exec",
 
     // Registrar marcos de progresso (módulo concluído e perfil do Desafio Final).
     trackProgress: true,
