@@ -117,7 +117,8 @@ modulo1: [
 - Para adicionar um vídeo, copie um bloco `{ ... }` e cole na lista do módulo.
 - Enquanto o `youtubeId` começar com `SEU_`, `COLE_`, `TODO` ou `XXX`, o card mostra “🎬 Vídeo em breve”.
 - O vídeo só é carregado quando a pessoa clica na miniatura (página mais leve).
-- Confira se cada vídeo continua disponível e permite incorporação; alguns canais desativam o player externo.
+- Confira se cada vídeo continua disponível e permite incorporação; alguns canais desativam o player externo e alguns vídeos saem do ar. Um teste rápido: abra `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID` no navegador. Se aparecer o título do vídeo, está tudo certo; se aparecer erro, troque o vídeo.
+- **Vídeo em outro idioma:** acrescente `subtitles: true` no bloco. O player já abre com a legenda em português ligada, se o vídeo tiver uma. Antes, confira no YouTube (⚙️ → Legendas) se existe legenda em português feita pelo canal, e não só a "traduzida automaticamente".
 
 ### ❓ Quizzes — `data/quizzes.js`
 Cada pergunta tem `question`, `correctId` e `options` (cada uma com `id`, `text` e `feedback`). O feedback de **todas** as alternativas aparece depois da resposta, então explique por que cada uma está certa ou errada.

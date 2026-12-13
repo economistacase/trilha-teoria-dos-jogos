@@ -21,7 +21,7 @@ export function botMove(id, oppMoves) {
 export function mount(el, { config, store, complete }) {
   const body = h("div", { class: "sim-body" });
   add(el, 
-    simHeader("🔁", "O jogo que não acaba hoje", "Cada partida dura um número <strong>desconhecido</strong> de rodadas. Cooperar ou trair — e o que isso faz com a sua reputação?"),
+    simHeader("🔁", "O jogo que não acaba hoje", "Cada partida dura um número <strong>desconhecido</strong> de rodadas. Cooperar ou trair? E o que isso faz com a sua reputação?"),
     body
   );
 
@@ -78,7 +78,7 @@ export function mount(el, { config, store, complete }) {
         h("div", null, h("small", null, "Você"), h("strong", { class: "tag-a" }, String(m.myScore))),
         h("div", null, h("small", null, m.hidden ? "Oponente misterioso" : `${m.bot.icon} ${m.bot.name}`), h("strong", { class: "tag-b" }, String(m.aiScore)))
       ),
-      h("p", { class: "muted small" }, `Pontos por rodada — ambos cooperam: ${P.CC[0]} cada · você trai e o outro coopera: ${P.DC[0]} para você e ${P.DC[1]} para ele · ambos traem: ${P.DD[0]} cada.`),
+      h("p", { class: "muted small" }, `Pontos por rodada. Ambos cooperam: ${P.CC[0]} cada · você trai e o outro coopera: ${P.DC[0]} para você e ${P.DC[1]} para ele · ambos traem: ${P.DD[0]} cada.`),
       last && h("div", { class: "round-result", "aria-live": "polite" }, last),
       ribbon(),
       h("p", { class: "sim-prompt" }, "O jogo pode acabar a qualquer momento. Sua jogada:"),

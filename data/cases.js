@@ -8,12 +8,12 @@ export const cases = {
     tag: "Saúde Pública",
     title: "Vacinar ou pegar carona?",
     context:
-      "Durante uma campanha de vacinação, a prefeitura percebeu algo curioso: nos bairros onde quase todo mundo já tinha se vacinado, <strong>a procura pela vacina caía</strong>. Por quê? Quando os vizinhos estão protegidos, o risco de pegar a doença diminui para todos — inclusive para quem não vacinou. Abaixo, o mesmo dilema resumido entre dois vizinhos.",
+      "Durante uma campanha de vacinação, a prefeitura percebeu algo curioso: nos bairros onde quase todo mundo já tinha se vacinado, <strong>a procura pela vacina caía</strong>. Por quê? Quando os vizinhos estão protegidos, o risco de pegar a doença diminui para todos, inclusive para quem não vacinou. Abaixo, o mesmo dilema resumido entre dois vizinhos.",
     matrixId: "m2-mat-2",
     matrixTask:
       "<strong>Desafio de leitura:</strong> marque na matriz <em>todas</em> as células que você acha que são Equilíbrios de Nash e clique em “Verificar”. Dica: em cada célula, pergunte “algum dos dois ganharia mudando sozinho?”",
     after:
-      "Com milhares de pessoas, o efeito se amplia: quanto mais gente vacinada, maior a tentação de pegar carona. Por isso políticas públicas de vacinação não dependem só de boa vontade — elas <strong>mudam os payoffs</strong>: levam a vacina até a escola, ampliam horários dos postos, fazem campanhas e, em alguns casos, exigem o comprovante.",
+      "Com milhares de pessoas, o efeito se amplia: quanto mais gente vacinada, maior a tentação de pegar carona. Por isso políticas públicas de vacinação não dependem só de boa vontade: elas <strong>mudam os payoffs</strong>: levam a vacina até a escola, ampliam horários dos postos, fazem campanhas e, em alguns casos, exigem o comprovante.",
     questions: [
       {
         id: "case-vac-q1",
@@ -25,13 +25,13 @@ export const cases = {
             id: "a",
             text: "Porque a soma dos pontos é baixa.",
             feedback:
-              "Equilíbrio não tem a ver com a soma ser alta ou baixa — o Dilema do Prisioneiro tem um equilíbrio com soma baixa. A pergunta é se alguém ganha mudando sozinho."
+              "Equilíbrio não tem a ver com a soma ser alta ou baixa. O Dilema do Prisioneiro tem um equilíbrio com soma baixa. A pergunta é se alguém ganha mudando sozinho."
           },
           {
             id: "b",
             text: "Porque qualquer um dos vizinhos ganharia mudando sozinho para “Vacinar” (de 1 para 7).",
             feedback:
-              "Isso mesmo! Se alguém tem incentivo para mudar sozinho, a célula não é estável — logo, não é equilíbrio."
+              "Isso mesmo! Se alguém tem incentivo para mudar sozinho, a célula não é estável e, portanto, não é equilíbrio."
           },
           {
             id: "c",
@@ -87,7 +87,7 @@ export const cases = {
     decisions: [
       {
         id: "d1",
-        title: "Ano 1 — A primeira jogada",
+        title: "Ano 1: A primeira jogada",
         story:
           "A cúpula começou. Use a matriz abaixo para lembrar os incentivos de cada lado: numa rodada isolada, poluir é tentador. Mas este acordo vai durar décadas.",
         showMatrix: true,
@@ -99,7 +99,7 @@ export const cases = {
             scores: { coop: 2, cred: 1 },
             points: 10,
             outcome:
-              "O Bloco B também cumpre. Os dois ficam com +10. Você mostrou boa-fé logo de cara — isso vale reputação."
+              "O Bloco B também cumpre. Os dois ficam com +10. Você mostrou boa-fé logo de cara, e isso vale reputação."
           },
           {
             id: "metade",
@@ -121,7 +121,7 @@ export const cases = {
       },
       {
         id: "d2",
-        title: "Ano 2 — O rival escorregou",
+        title: "Ano 2: O rival escorregou",
         story:
           "Relatórios independentes mostram que o Bloco B descumpriu 30% da própria meta neste ano, alegando uma crise energética. A imprensa cobra uma reação.",
         question: "Como o Bloco A responde?",
@@ -154,14 +154,14 @@ export const cases = {
       },
       {
         id: "d3",
-        title: "Ano 3 — O acordo definitivo",
+        title: "Ano 3: O acordo definitivo",
         story:
           "Chegou a hora de assinar o tratado de longo prazo. A pergunta central: como garantir que as promessas sejam cumpridas daqui a 20 anos?",
         question: "Que desenho de acordo o Bloco A defende?",
         options: [
           {
             id: "voluntario",
-            label: "Metas voluntárias, sem fiscalização — confiança acima de tudo",
+            label: "Metas voluntárias, sem fiscalização: confiança acima de tudo",
             scores: { coop: 1, cred: -1, firm: -1 },
             points: 3,
             outcome:
@@ -195,7 +195,7 @@ export const cases = {
         weights: { coop: 1, firm: 1, cred: 1.5, opp: -2 },
         description:
           "Você coopera, mas não é ingênuo: reage a traições de forma proporcional e aposta em regras que tornam as promessas críveis. É o perfil que sustenta acordos duradouros.",
-        tip: "Continue desenhando incentivos — não dependa só da boa vontade dos outros."
+        tip: "Continue desenhando incentivos e não dependa só da boa vontade dos outros."
       },
       {
         id: "linha-dura",
@@ -221,7 +221,7 @@ export const cases = {
         icon: "🕊️",
         weights: { coop: 1.5, firm: -2, cred: -1 },
         description:
-          "Você acredita na cooperação e dá o exemplo — uma qualidade valiosa. O risco é ser explorado por quem percebe que a traição não terá consequências.",
+          "Você acredita na cooperação e dá o exemplo, uma qualidade valiosa. O risco é ser explorado por quem percebe que a traição não terá consequências.",
         tip: "Gentileza com firmeza: cooperar primeiro, sim; tolerar traições repetidas, não."
       }
     ]

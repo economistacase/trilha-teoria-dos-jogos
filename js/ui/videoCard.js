@@ -42,10 +42,10 @@ export function createVideoCard(video) {
     h("span", { class: "video-play-icon", "aria-hidden": "true" }, "▶")
   );
   play.addEventListener("click", () => {
-    const sep = getEmbedUrl(video.youtubeId).includes("?") ? "&" : "?";
+    const sep = getEmbedUrl(video.youtubeId, { subtitles: video.subtitles }).includes("?") ? "&" : "?";
     put(frame, 
       h("iframe", {
-        src: `${getEmbedUrl(video.youtubeId)}${sep}autoplay=1`,
+        src: `${getEmbedUrl(video.youtubeId, { subtitles: video.subtitles })}${sep}autoplay=1`,
         title: video.title,
         allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
         allowfullscreen: true,

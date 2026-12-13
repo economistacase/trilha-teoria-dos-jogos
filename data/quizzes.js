@@ -40,7 +40,7 @@ export const quizzesByModule = {
           id: "a",
           text: "Porque combinaram de dividir os custos de aluguel do espaço.",
           feedback:
-            "Mesmo sem combinar nada — e sendo rivais — eles acabam indo para o centro por puro incentivo estratégico."
+            "Mesmo sem combinar nada, e sendo rivais, eles acabam indo para o centro por puro incentivo estratégico."
         },
         {
           id: "b",
@@ -52,7 +52,7 @@ export const quizzesByModule = {
           id: "c",
           text: "Porque, se um ficar no meio e o outro na ponta, quem está no meio captura a maior fatia da praia.",
           feedback:
-            "Correto! Cada vendedor se move para o centro para não perder território para o rival — o mesmo vale para farmácias e postos de gasolina."
+            "Correto! Cada vendedor se move para o centro para não perder território para o rival. O mesmo vale para farmácias e postos de gasolina."
         }
       ]
     },
@@ -97,7 +97,7 @@ export const quizzesByModule = {
           id: "a",
           text: "Porque eles não entendem as regras da proposta feita pela justiça.",
           feedback:
-            "Eles entendem perfeitamente — o problema não é falta de informação, mas a estrutura de incentivos."
+            "Eles entendem perfeitamente. O problema não é falta de informação, mas a estrutura de incentivos."
         },
         {
           id: "b",
@@ -258,7 +258,7 @@ export const quizzesByModule = {
       id: "m3-q1",
       context: "Comércio e Geopolítica (Jogos Repetidos)",
       question:
-        "No famoso Torneio de Axelrod, por que a estratégia 'Olho por Olho' (Tit-for-Tat) — começar cooperando e depois copiar a última jogada do rival — teve tanto sucesso?",
+        "No famoso Torneio de Axelrod, por que a estratégia 'Olho por Olho' (Tit-for-Tat), que começa cooperando e depois copia a última jogada do rival, teve tanto sucesso?",
       correctId: "b",
       options: [
         {

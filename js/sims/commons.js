@@ -5,7 +5,7 @@ import { h, simHeader, wait, put, add } from "../ui/dom.js";
 export function mount(el, { config, store, complete }) {
   const body = h("div", { class: "sim-body" });
   add(el, 
-    simHeader("🎣", "O lago de todos", `${config.seasons} temporadas, ${config.fishers.length} pescadores. O estoque cresce sozinho — mas só se sobrar peixe na água.`),
+    simHeader("🎣", "O lago de todos", `${config.seasons} temporadas, ${config.fishers.length} pescadores. O estoque cresce sozinho, mas só se sobrar peixe na água.`),
     body
   );
 

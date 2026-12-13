@@ -19,10 +19,10 @@ export function renderPrivacy() {
       h("span", { class: "eyebrow" }, "Trilha de Teoria dos Jogos"),
       h("h1", null, "Política de Privacidade"),
       h("p", { class: "muted small" }, `Última atualização: ${UPDATED}`),
-      h("p", null, "Esta política explica, de forma simples, quais dados a Trilha de Teoria dos Jogos coleta, para que eles servem e como você pode controlá-los, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD)."),
+      h("p", null, "Esta política explica, de forma simples, quais dados a Trilha de Teoria dos Jogos coleta, para que eles servem e como você pode controlá-los, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD)."),
 
       section("Quem é o responsável",
-        h("p", null, "A trilha é um projeto educativo independente criado por ", h("strong", null, "Raimundo Casé — Economista"), ", responsável pelo tratamento dos dados. Contato: ", mail(), ".")
+        h("p", null, "A trilha é um projeto educativo independente criado por ", h("strong", null, "Raimundo Casé"), ", economista, responsável pelo tratamento dos dados. Contato: ", mail(), ".")
       ),
 
       section("Quais dados coletamos",
@@ -38,7 +38,7 @@ export function renderPrivacy() {
         list(
           "Permitir o seu acesso à trilha e salvar o seu progresso, inclusive para continuar em outro aparelho.",
           "Enviar o código de acesso de 6 dígitos quando você entra com “Já tenho cadastro”.",
-          "Conhecer o público da trilha e acompanhar, de forma agregada, quantas pessoas concluem cada módulo — para melhorar o conteúdo.",
+          "Conhecer o público da trilha e acompanhar, de forma agregada, quantas pessoas concluem cada módulo, para melhorar o conteúdo.",
           "Enviar novidades e novos conteúdos, somente se você marcou essa opção."
         ),
         h("p", null, "Seus dados ", h("strong", null, "não são vendidos"), " nem compartilhados com terceiros para fins comerciais.")
@@ -57,14 +57,14 @@ export function renderPrivacy() {
       ),
 
       section("Por quanto tempo",
-        h("p", null, "Os dados são mantidos enquanto a trilha estiver ativa ou até você pedir a exclusão — o que acontecer primeiro.")
+        h("p", null, "Os dados são mantidos enquanto a trilha estiver ativa ou até você pedir a exclusão, o que acontecer primeiro.")
       ),
 
       section("Seus direitos",
         h("p", null, "Você pode, a qualquer momento:"),
         list(
           "confirmar se tratamos seus dados e ter acesso a eles;",
-          ["corrigir dados incompletos ou desatualizados — também direto na página ", h("a", { href: "#/conquistas" }, "Conquistas → Seu cadastro"), ";"],
+          ["corrigir dados incompletos ou desatualizados (também direto na página ", h("a", { href: "#/conquistas" }, "Conquistas → Seu cadastro"), ");"],
           "pedir a exclusão dos seus dados e do seu progresso;",
           "revogar o consentimento e deixar de receber novidades."
         ),

@@ -196,7 +196,7 @@ export function createPayoffMatrix(matrix, { mode = "explore", onComplete, showH
           { class: "pm-explain-card pm-explain-card--nash" },
           h("p", { class: "pm-explain-title" }, nash.length > 1 ? `⚖️ ${nash.length} Equilíbrios de Nash` : "⚖️ Equilíbrio de Nash"),
           h("p", null, `${listNames(names)}: ${nash.length > 1 ? "nessas células" : "nessa célula"}, as melhores respostas dos dois jogadores se encontram. Ninguém se arrepende sozinho.`),
-          nash.length > 1 && h("p", null, "Quando há mais de um equilíbrio, a teoria não diz qual vai acontecer — costumes, comunicação e expectativas decidem.")
+          nash.length > 1 && h("p", null, "Quando há mais de um equilíbrio, a teoria não diz qual vai acontecer: costumes, comunicação e expectativas decidem.")
         )
       );
     } else {

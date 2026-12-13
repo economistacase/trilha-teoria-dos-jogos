@@ -5,7 +5,7 @@ import { createPayoffMatrix } from "../ui/payoffMatrix.js";
 
 export function mount(el, { config, store, complete }) {
   const body = h("div", { class: "sim-body" });
-  add(el, simHeader("⚖️", "Dilema do Prisioneiro", "Escolha um cenário. A estrutura é a mesma — só muda a história."), body);
+  add(el, simHeader("⚖️", "Dilema do Prisioneiro", "Escolha um cenário. A estrutura é a mesma; só muda a história."), body);
 
   let sc; // cenário escolhido
   let history = [];
@@ -75,7 +75,7 @@ export function mount(el, { config, store, complete }) {
     put(body, 
       scoreboard(),
       lastText && h("div", { class: "round-result", "aria-live": "polite" }, lastText),
-      h("p", { class: "sim-prompt" }, h("strong", null, `Rodada ${n}: `), `um novo ${sc.other.toLowerCase()} — vocês nunca se viram e nunca mais vão se ver. O que você faz?`),
+      h("p", { class: "sim-prompt" }, h("strong", null, `Rodada ${n}: `), `do outro lado está ${sc.newOther || `um novo ${sc.other.toLowerCase()}`}. Vocês nunca se viram e nunca mais vão se ver. O que você faz?`),
       h(
         "div",
         { class: "btn-row btn-row--big" },

@@ -37,7 +37,7 @@ export function mount(el, { config, store, complete }) {
     const d = data.decisions[step];
     put(body, 
       h("ol", { class: "stepper" },
-        data.decisions.map((x, k) => h("li", { class: k < step ? "is-done" : k === step ? "is-current" : "" }, h("span", null, k + 1), x.title.split("—")[0].trim()))
+        data.decisions.map((x, k) => h("li", { class: k < step ? "is-done" : k === step ? "is-current" : "" }, h("span", null, k + 1), x.title.split(":")[0].trim()))
       ),
       outcome,
       h("h4", { class: "sim-section-title" }, d.title),

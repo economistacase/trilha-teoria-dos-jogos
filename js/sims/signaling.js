@@ -58,7 +58,7 @@ export function mount(el, { config, store, complete }) {
     await wait(300);
     const text = car.good
       ? buy ? `Ótima compra! O ${car.name} estava impecável (+${gain}).` : `Você deixou passar um carro bom. Nada perdido, mas nada ganho.`
-      : buy ? `Era uma bomba! O ${car.name} escondia defeitos (${gain}).` : `Boa! O ${car.name} era uma bomba — você escapou.`;
+      : buy ? `Era uma bomba! O ${car.name} escondia defeitos (${gain}).` : `Boa! O ${car.name} era uma bomba, e você escapou.`;
     k++;
     k >= cars.length ? finish({ ok, text }) : show({ ok, text });
   }

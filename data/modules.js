@@ -37,7 +37,7 @@ export const modules = [
         blocks: [
           {
             type: "lead",
-            html: "Antes de qualquer explicação, uma decisão rápida. Não pense demais — escolha como você escolheria na vida real."
+            html: "Antes de qualquer explicação, uma decisão rápida. Não pense demais: escolha como você escolheria na vida real."
           },
           { type: "sim", id: "opening-dilemma", required: true }
         ]
@@ -96,7 +96,7 @@ export const modules = [
             type: "callout",
             tone: "example",
             title: "Experimente",
-            html: "Clique nas células para ler o que acontece em cada caso. Depois use os botões para ver a <strong>melhor resposta</strong> de cada jogador e revelar o <strong>equilíbrio</strong> — o resultado onde o jogo tende a parar."
+            html: "Clique nas células para ler o que acontece em cada caso. Depois use os botões para ver a <strong>melhor resposta</strong> de cada jogador e revelar o <strong>equilíbrio</strong>, o resultado onde o jogo tende a parar."
           },
           { type: "matrix", id: "m0-mat-1", mode: "explore", required: true }
         ]
@@ -107,7 +107,7 @@ export const modules = [
         kind: "Vídeo",
         minutes: 6,
         blocks: [
-          { type: "text", html: "Dois vídeos curtos para fixar a ideia de interdependência. Assista quando quiser — eles não bloqueiam seu avanço." },
+          { type: "text", html: "Dois vídeos curtos para fixar a ideia de interdependência. Assista quando quiser; eles não bloqueiam seu avanço." },
           { type: "videos", module: "modulo0" }
         ]
       },
@@ -169,7 +169,7 @@ export const modules = [
             type: "callout",
             tone: "warning",
             title: "O paradoxo",
-            html: "Os dois postos seguem sua estratégia dominante e terminam com R$ 6 mil cada — menos do que os R$ 10 mil que teriam se ambos mantivessem o preço. Agir de forma individualmente racional pode gerar um resultado coletivamente ruim. Esse é o coração do Dilema do Prisioneiro."
+            html: "Os dois postos seguem sua estratégia dominante e terminam com R$ 6 mil cada, menos do que os R$ 10 mil que teriam se ambos mantivessem o preço. Agir de forma individualmente racional pode gerar um resultado coletivamente ruim. Esse é o coração do Dilema do Prisioneiro."
           }
         ]
       },
@@ -185,7 +185,7 @@ export const modules = [
           },
           {
             type: "text",
-            html: "Dirigir pela direita ou pela esquerda tanto faz — desde que todo mundo escolha o mesmo lado. Em 1967, a Suécia trocou da esquerda para a direita num único dia (o <em>Dagen H</em>): o país inteiro precisou mudar junto, no mesmo minuto. Isso é um <strong>jogo de coordenação</strong>: existem vários bons resultados possíveis, e o desafio é todos acertarem o mesmo."
+            html: "Dirigir pela direita ou pela esquerda tanto faz, desde que todo mundo escolha o mesmo lado. Em 1967, a Suécia trocou da esquerda para a direita num único dia (o <em>Dagen H</em>): o país inteiro precisou mudar junto, no mesmo minuto. Isso é um <strong>jogo de coordenação</strong>: existem vários bons resultados possíveis, e o desafio é todos acertarem o mesmo."
           },
           { type: "sim", id: "coordination", required: true },
           {
@@ -262,7 +262,7 @@ export const modules = [
             type: "callout",
             tone: "example",
             title: "Isso acontece no futebol de verdade",
-            html: "Pesquisadores que analisaram milhares de pênaltis de ligas profissionais encontraram jogadores misturando cantos em proporções muito próximas das previstas pelo Equilíbrio de Nash — sem nunca terem estudado Teoria dos Jogos."
+            html: "Pesquisadores que analisaram milhares de pênaltis de ligas profissionais encontraram jogadores misturando cantos em proporções muito próximas das previstas pelo Equilíbrio de Nash, sem nunca terem estudado Teoria dos Jogos."
           }
         ]
       },
@@ -278,7 +278,7 @@ export const modules = [
           },
           {
             type: "text",
-            html: "Jogos em sequência são desenhados como uma <strong>árvore de decisão</strong>. A regra de ouro é <strong>pensar de trás para frente</strong>: antes de agir, pergunte o que o outro fará <em>depois</em> da sua jogada — e não o que ele <em>diz</em> que fará."
+            html: "Jogos em sequência são desenhados como uma <strong>árvore de decisão</strong>. A regra de ouro é <strong>pensar de trás para frente</strong>: antes de agir, pergunte o que o outro fará <em>depois</em> da sua jogada, e não o que ele <em>diz</em> que fará."
           },
           { type: "sim", id: "sequential-entry", required: true }
         ]
@@ -291,7 +291,7 @@ export const modules = [
         blocks: [
           {
             type: "lead",
-            html: "Quando um recurso é de todos — um lago, uma avenida, o clima —, cada um tem incentivo para usar um pouco mais. Somados, esses “pouquinhos” podem destruir o recurso."
+            html: "Quando um recurso é de todos (um lago, uma avenida, o clima), cada um tem incentivo para usar um pouco mais. Somados, esses “pouquinhos” podem destruir o recurso."
           },
           {
             type: "text",
@@ -354,7 +354,7 @@ export const modules = [
           },
           {
             type: "text",
-            html: "Fornecedores, vizinhos, países parceiros: quando você <strong>vai encontrar o outro de novo</strong>, a traição de hoje tem preço amanhã. A reputação vira um ativo. Jogue contra diferentes perfis de IA — você não sabe quantas rodadas cada partida vai durar."
+            html: "Fornecedores, vizinhos, países parceiros: quando você <strong>vai encontrar o outro de novo</strong>, a traição de hoje tem preço amanhã. A reputação vira um ativo. Jogue contra diferentes perfis de IA. Você não sabe quantas rodadas cada partida vai durar."
           },
           { type: "sim", id: "repeated-game", required: true }
         ]
@@ -388,7 +388,7 @@ export const modules = [
           },
           {
             type: "text",
-            html: "Parece loucura abrir mão de opções, mas às vezes é a jogada mais inteligente. Volte ao duelo entre a Rede Grande e a Padaria Nova — só que agora <strong>você é a Rede</strong> e pode se comprometer antes de a rival decidir."
+            html: "Parece loucura abrir mão de opções, mas às vezes é a jogada mais inteligente. Volte ao duelo entre a Rede Grande e a Padaria Nova, só que agora <strong>você é a Rede</strong> e pode se comprometer antes de a rival decidir."
           },
           { type: "sim", id: "commitment", required: true }
         ]

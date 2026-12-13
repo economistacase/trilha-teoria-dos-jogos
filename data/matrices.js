@@ -326,7 +326,7 @@ export const matricesByModule = {
             labelB: "8 pts",
             isNash: false,
             explanation:
-              "Os dois protegidos. Ótimo para o coletivo — mas cada um sente a tentação de pular o incômodo e 'pegar carona' na proteção do outro."
+              "Os dois protegidos. Ótimo para o coletivo, mas cada um sente a tentação de pular o incômodo e 'pegar carona' na proteção do outro."
           },
           {
             payoffA: 7,
@@ -355,7 +355,7 @@ export const matricesByModule = {
             labelB: "1 pt",
             isNash: false,
             explanation:
-              "Ninguém se protege e a doença circula. Aqui, qualquer um dos dois ganharia muito vacinando — por isso essa célula não é estável."
+              "Ninguém se protege e a doença circula. Aqui, qualquer um dos dois ganharia muito vacinando. Por isso essa célula não é estável."
           }
         ]
       ]

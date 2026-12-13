@@ -124,7 +124,7 @@ function renderModuleDone(mod) {
       h("p", { class: "hero-sub" },
         last
           ? "Agora você enxerga jogos estratégicos por toda parte: no trânsito, no mercado, na política e nas suas negociações do dia a dia."
-          : `Próximo passo: ${next.title} — ${next.subtitle.toLowerCase()}.`
+          : `Próximo passo: ${next.title} (${next.subtitle.toLowerCase()}).`
       ),
       h("p", null, h("strong", null, `${store.state.points} pontos`), ` · ${Object.keys(store.state.achievements).length} medalhas`),
       h("div", { class: "btn-row btn-row--center" },

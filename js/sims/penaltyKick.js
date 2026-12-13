@@ -161,7 +161,7 @@ export function mount(el, { config, store, complete }) {
       h("div", { class: "result-banner" },
         h("p", { class: "result-big" }, role === "kicker" ? `Você marcou ${goals} de ${config.kicks}.` : `Você defendeu ${mine} de ${config.kicks}.`),
         h("p", null, maxShare > 0.55
-          ? "Você repetiu bastante o mesmo canto — a IA percebeu e passou a se antecipar. Previsibilidade custa caro!"
+          ? "Você repetiu bastante o mesmo canto, e a IA percebeu e passou a se antecipar. Previsibilidade custa caro!"
           : "Você variou bem: sem um padrão claro, a IA não conseguiu se antecipar.")
       ),
       stats(),

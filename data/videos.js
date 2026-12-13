@@ -18,7 +18,8 @@ export const videosByModule = {
       channel: "TED-Ed",
       youtubeId: "emyi4z-O0ls",
       duration: "5 min",
-      language: "EN (legendas PT-BR)",
+      language: "EN (com legendas em português)",
+      subtitles: true, // abre com a legenda em português ligada
       summary:
         "Animação leve e intuitiva que apresenta a ideia de interdependência estratégica usando um cenário simples, sem nenhuma fórmula matemática."
     }
@@ -40,36 +41,36 @@ export const videosByModule = {
   modulo2: [
     {
       id: "m2-vid-1",
-      title: "Estratégia Mista vs. Pura: Cobrança de Pênaltis",
-      channel: "Economics in Many Lessons",
-      youtubeId: "k8x5Gmgrnp8",
-      duration: "6 min",
-      language: "EN (legendas PT-BR)",
+      title: "O Gênio Louco que Descobriu Por Que Você Sempre Perde",
+      channel: "Paralaxe do Poder",
+      youtubeId: "L3LAGN0rwQA",
+      duration: "12 min",
+      language: "PT-BR",
       summary:
-        "Explica visualmente por que batedores e goleiros precisam ser imprevisíveis e como nasce o Equilíbrio de Nash em estratégias mistas."
+        "A história de John Nash (o matemático de Uma Mente Brilhante) e uma explicação simples de como funciona o Equilíbrio de Nash. Complementa a simulação do pênalti: lá, o equilíbrio aparece quando ninguém consegue tirar vantagem sendo previsível."
     },
     {
       id: "m2-vid-2",
-      title: "A Tragédia dos Comuns: como evitá-la?",
-      channel: "EconClips",
-      youtubeId: "tLnA0AO2lXA",
-      duration: "6 min",
-      language: "EN (legendas PT-BR)",
+      title: "Recursos comuns: entenda esse conceito",
+      channel: "Canal do Por Quê? (Economia Animada)",
+      youtubeId: "Jn0YJgu7iDI",
+      duration: "5 min",
+      language: "PT-BR",
       summary:
-        "Animação objetiva sobre o esgotamento de recursos compartilhados (como trânsito, pesca e meio ambiente) e quais regras ajudam a resolver o problema."
+        "Animação curta sobre recursos que são de todos, como o ar e a água de rios e lagos: por que tendem a ser usados em excesso e o que fazer para incentivar o bom uso."
     }
   ],
 
   modulo3: [
     {
       id: "m3-vid-1",
-      title: "O Que a Teoria dos Jogos Revela Sobre a Vida, o Universo e Tudo Mais",
-      channel: "Veritasium em Português",
-      youtubeId: "SUbZjsgBAIE",
-      duration: "27 min (Bônus)",
-      language: "PT-BR (Dublado)",
+      title: "Estratégia Tit for Tat: Olho por Olho, Dente por Dente",
+      channel: "Finanças 101",
+      youtubeId: "XFUwg5zMCIA",
+      duration: "21 min (Bônus)",
+      language: "PT-BR",
       summary:
-        "Vídeo de encerramento sobre jogos repetidos, reputação e o famoso Torneio de Axelrod — mostrando por que a estratégia 'Olho por Olho' (Tit-for-Tat) vence no longo prazo."
+        "Vídeo de encerramento sobre jogos repetidos: como a estratégia 'Olho por Olho' (Tit-for-Tat), que começa cooperando e depois copia a jogada do outro, pode levar à cooperação entre competidores no longo prazo."
     }
   ]
 };
@@ -78,6 +79,8 @@ export const videosByModule = {
  * Retorna a URL pronta para uso no atributo `src` de um <iframe>.
  * Funciona tanto para vídeos tradicionais quanto para YouTube Shorts.
  */
-export function getEmbedUrl(youtubeId) {
-  return `https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1`;
+export function getEmbedUrl(youtubeId, { subtitles = false } = {}) {
+  // hl e cc_lang_pref: interface e legendas em português sempre que o vídeo tiver.
+  // subtitles: true (vídeos em outro idioma) já abre com a legenda ligada.
+  return `https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1&hl=pt-BR&cc_lang_pref=pt-BR${subtitles ? "&cc_load_policy=1" : ""}`;
 }

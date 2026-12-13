@@ -168,7 +168,7 @@ export function createLoginForm({ email = "", notice = "", onDone } = {}) {
     const send = h("button", { type: "submit", class: "btn btn--primary btn--lg" }, "Enviar código");
     const st = status(message, message ? kind : "");
     const form = h("form", { class: "reg-form login-form", novalidate: true },
-      h("p", { class: "muted" }, "Digite o e-mail do seu cadastro. Vamos enviar um código de 6 dígitos para você entrar — sem senha."),
+      h("p", { class: "muted" }, "Digite o e-mail do seu cadastro. Vamos enviar um código de 6 dígitos para você entrar, sem senha."),
       h("div", { class: "field" }, h("label", { for: "l-email" }, "E-mail"), emailInput),
       h("div", { class: "form-actions" }, send, st)
     );
@@ -281,7 +281,7 @@ export function renderRegister(onDone) {
         h("li", null, "🎮 10 simulações jogáveis"),
         h("li", null, "🧮 Matrizes interativas e quizzes com feedback"),
         h("li", null, "🏅 Pontos, medalhas e seu Perfil Estratégico"),
-        h("li", null, "⏱ 4 módulos curtos — cerca de 70 minutos no total")
+        h("li", null, "⏱ 4 módulos curtos, cerca de 70 minutos no total")
       ),
       h("p", { class: "small muted" }, "Criado por Raimundo Casé — Economista")
     ),
@@ -314,7 +314,7 @@ function registerCard(onDone) {
       put(body,
         h("h2", null, "Faça seu cadastro para começar"),
         h("p", { class: "muted" }, hasLogin
-          ? "Leva menos de um minuto. Seu progresso fica salvo na sua conta — dá para continuar em outro aparelho."
+          ? "Leva menos de um minuto. Seu progresso fica salvo na sua conta, e dá para continuar em outro aparelho."
           : "Leva menos de um minuto. Seu progresso fica salvo neste navegador."),
         createRegistrationForm({
           onSaved: () => onDone("cadastro"),

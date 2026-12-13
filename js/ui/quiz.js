@@ -86,7 +86,7 @@ export function createQuiz(questions, { title = "Quiz", onComplete } = {}) {
         h(
           "div",
           { class: `quiz-result ${answered.correct ? "is-ok" : "is-bad"}`, "aria-live": "polite" },
-          h("span", null, answered.correct ? "🎉 Acertou!" : "💡 Não foi dessa vez — leia as explicações acima."),
+          h("span", null, answered.correct ? "🎉 Acertou!" : "💡 Não foi dessa vez. Leia as explicações acima."),
           h(
             "button",
             { type: "button", class: "btn btn--primary", onClick: () => (last ? finish() : go(index + 1)) },
@@ -124,7 +124,7 @@ export function createQuiz(questions, { title = "Quiz", onComplete } = {}) {
     const firstTry = questions.filter((q) => store.getQuizAnswer(q.id)?.firstTry).length;
     const ratio = firstTry / questions.length;
     const msg =
-      ratio === 1 ? "Gabaritou de primeira! 🏆" : ratio >= 0.6 ? "Mandou bem! Revise as que errou." : "Bom começo — revise as explicações e tente de novo.";
+      ratio === 1 ? "Gabaritou de primeira! 🏆" : ratio >= 0.6 ? "Mandou bem! Revise as que errou." : "Bom começo! Revise as explicações e tente de novo.";
     return h(
       "div",
       { class: "quiz-card quiz-summary" },

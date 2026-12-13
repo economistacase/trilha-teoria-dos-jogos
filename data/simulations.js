@@ -16,9 +16,9 @@ export const simulations = {
     // Probabilidade de o amigo (IA) pedir o prato caro.
     friendExpensiveChance: 0.65,
     reveal:
-      "Repare: <strong>quanto você pagou não dependeu só de você</strong>. Dependeu também da escolha do seu amigo — e a dele, da sua. Situações assim são exatamente o que a Teoria dos Jogos estuda.",
+      "Repare: <strong>quanto você pagou não dependeu só de você</strong>. Dependeu também da escolha do seu amigo, e a dele, da sua. Situações assim são exatamente o que a Teoria dos Jogos estuda.",
     insight:
-      "Como a conta é dividida, cada real a mais no <em>seu</em> prato custa só 50 centavos para você. Isso empurra os dois para o prato caro — mesmo que ambos preferissem uma conta menor."
+      "Como a conta é dividida, cada real a mais no <em>seu</em> prato custa só 50 centavos para você. Isso empurra os dois para o prato caro, mesmo que ambos preferissem uma conta menor."
   },
 
   // ---------------------------------------------------------------- Módulo 1
@@ -35,6 +35,7 @@ export const simulations = {
           "Você e um comparsa foram presos e estão em salas separadas. O promotor oferece um acordo: quem delatar sai com pena menor.",
         you: "Você",
         other: "Comparsa",
+        newOther: "um novo comparsa",
         cooperate: "Ficar calado",
         defect: "Delatar",
         unit: "anos",
@@ -56,6 +57,7 @@ export const simulations = {
           "Sua padaria e a rival ficam na mesma rua. Toda semana, cada uma decide se mantém o preço do pão ou faz promoção.",
         you: "Sua padaria",
         other: "Padaria rival",
+        newOther: "uma nova padaria rival",
         cooperate: "Manter preço",
         defect: "Fazer promoção",
         unit: "mil R$",
@@ -129,7 +131,7 @@ export const simulations = {
     goalsForBadge: 7,
     savesForBadge: 4,
     lesson:
-      "No equilíbrio desta matriz, o batedor chuta mais ou menos {pA} e o goleiro pula {pB} — e a bola entra em cerca de {value} das cobranças. O segredo não é a porcentagem exata, e sim <strong>não deixar nenhum padrão para o adversário explorar</strong>."
+      "No equilíbrio desta matriz, o batedor chuta mais ou menos {pA} e o goleiro pula {pB}, e a bola entra em cerca de {value} das cobranças. O segredo não é a porcentagem exata, e sim <strong>não deixar nenhum padrão para o adversário explorar</strong>."
   },
 
   "sequential-entry": {
@@ -159,7 +161,7 @@ export const simulations = {
     },
     unit: "mil R$/mês",
     lesson:
-      "Olhando de trás para frente: <strong>depois</strong> que a Padaria Nova abre, a guerra de preços dá à Rede só 2, contra 6 se aceitar a concorrência. Uma Rede racional não cumpre a ameaça. Sabendo disso, a Nova abre a loja. A ameaça era um <strong>blefe</strong> — ou, no jargão, <strong>não era crível</strong>.",
+      "Olhando de trás para frente: <strong>depois</strong> que a Padaria Nova abre, a guerra de preços dá à Rede só 2, contra 6 se aceitar a concorrência. Uma Rede racional não cumpre a ameaça. Sabendo disso, a Nova abre a loja. A ameaça era um <strong>blefe</strong> ou, no jargão, <strong>não era crível</strong>.",
     simultaneousNote:
       "Se as duas decidissem ao mesmo tempo, sem ver a jogada da outra, a ameaça poderia até assustar. No jogo sequencial, o que conta é o que será racional fazer <em>depois</em>."
   },
@@ -183,7 +185,7 @@ export const simulations = {
     quota: { label: "Cota com fiscalização", maxAmount: 5 },
     healthyStock: 50,
     lesson:
-      "Cada peixe a mais que você tira é só seu; o prejuízo de um lago menor é dividido por todos. Por isso cada pescador sente que “pescar muito” compensa — e, juntos, eles esvaziam o lago. Esse é o conflito entre <strong>interesse individual</strong> e <strong>bem-estar coletivo</strong>."
+      "Cada peixe a mais que você tira é só seu; o prejuízo de um lago menor é dividido por todos. Por isso cada pescador sente que “pescar muito” compensa e, juntos, eles esvaziam o lago. Esse é o conflito entre <strong>interesse individual</strong> e <strong>bem-estar coletivo</strong>."
   },
 
   // ---------------------------------------------------------------- Módulo 3
@@ -261,7 +263,7 @@ export const simulations = {
       { name: "Sedã grafite 2017", price: "R$ 39 mil", good: false, signals: ["fotos", "dono", "urgente", "jura"] }
     ],
     lesson:
-      "Sinais <strong>caros</strong> (garantia, laudo, histórico) só aparecem nos carros bons porque, para quem vende uma bomba, oferecê-los sairia caro demais. Sinais <strong>baratos</strong> (juras, fotos, pressa) qualquer um pode dar — por isso não informam nada. O mesmo vale para diplomas, certificações e garantias de produtos."
+      "Sinais <strong>caros</strong> (garantia, laudo, histórico) só aparecem nos carros bons porque, para quem vende uma bomba, oferecê-los sairia caro demais. Sinais <strong>baratos</strong> (juras, fotos, pressa) qualquer um pode dar. Por isso não informam nada. O mesmo vale para diplomas, certificações e garantias de produtos."
   },
 
   commitment: {
@@ -322,7 +324,7 @@ export const simulations = {
     commitmentExplainer:
       "O “contrato de preço garantido” é uma promessa pública e com multa: se um concorrente abrir, a Rede é <strong>obrigada</strong> a cobrir qualquer preço. Custa caro manter (o lucro cai de 10 para 9 mesmo sem rival), mas muda o que é racional fazer depois.",
     lesson:
-      "Sem compromisso, a ameaça era blefe: depois da entrada, a Rede preferiria aceitar (6 &gt; 2), e a Nova sabia disso. Com o contrato, a guerra de preços passa a ser a melhor resposta da Rede (4 &gt; 3). A Nova antecipa e desiste. <strong>Limitar as próprias opções, de forma visível e irreversível, tornou a ameaça crível</strong> — e rendeu 9 em vez de 6."
+      "Sem compromisso, a ameaça era blefe: depois da entrada, a Rede preferiria aceitar (6 &gt; 2), e a Nova sabia disso. Com o contrato, a guerra de preços passa a ser a melhor resposta da Rede (4 &gt; 3). A Nova antecipa e desiste. <strong>Limitar as próprias opções, de forma visível e irreversível, tornou a ameaça crível</strong> e rendeu 9 em vez de 6."
   },
 
   "final-challenge": { caseId: "acordo-climatico" }
