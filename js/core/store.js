@@ -16,8 +16,11 @@ const freshState = () => ({
   sims: {}, // simId -> dados livres da simulação (resultado, histórico...)
   achievements: {}, // achievementId -> timestamp
   settings: { unlockAll: false },
-  lastVisited: null // { moduleId, stepIndex }
+  lastVisited: null, // { moduleId, stepIndex }
+  owner: null // e-mail de quem fez este progresso (evita misturar pessoas no mesmo navegador)
 });
+
+const earliest = (a, b) => (a && b ? Math.min(a, b) : a || b);
 
 class ProgressStore extends EventTarget {
   constructor() {
@@ -117,6 +120,46 @@ class ProgressStore extends EventTarget {
   setSetting(key, value) {
     this.state.settings[key] = value;
     this._commit();
+  }
+
+  /** Marca de quem é o progresso deste navegador. */
+  setOwner(email) {
+    if (this.state.owner === email) return;
+    this.state.owner = email;
+    this._commit();
+  }
+
+  /**
+   * Junta o progresso salvo na conta (outro aparelho) com o deste navegador.
+   * Nada se perde: etapas, medalhas, respostas e simulações são unidas, e os pontos
+   * são recalculados a partir das pontuações únicas. Se este navegador tinha o
+   * progresso de OUTRA pessoa, ele é substituído.
+   */
+  mergeRemote(remote, owner) {
+    const local = this.state.owner && this.state.owner !== owner ? freshState() : this.state;
+    const r = remote && remote.version === VERSION ? remote : freshState();
+    const merged = freshState();
+
+    for (const key of ["completedSteps", "achievements"]) {
+      const ids = new Set([...Object.keys(local[key] || {}), ...Object.keys(r[key] || {})]);
+      for (const id of ids) merged[key][id] = earliest(local[key]?.[id], r[key]?.[id]);
+    }
+    merged.awards = { ...(r.awards || {}), ...(local.awards || {}) };
+    merged.points = Object.values(merged.awards).reduce((s, v) => s + (Number(v) || 0), 0);
+    merged.quiz = { ...(r.quiz || {}), ...(local.quiz || {}) };
+    const sims = new Set([...Object.keys(local.sims || {}), ...Object.keys(r.sims || {})]);
+    for (const id of sims) {
+      const a = local.sims?.[id];
+      const b = r.sims?.[id];
+      merged.sims[id] = a?.completed || !b?.completed ? { ...(b || {}), ...(a || {}) } : { ...(a || {}), ...b };
+    }
+    merged.settings = { ...merged.settings, ...(r.settings || {}), ...(local === this.state ? this.state.settings : {}) };
+    merged.lastVisited = local.lastVisited || r.lastVisited || null;
+    merged.owner = owner;
+
+    this.state = merged;
+    this._commit();
+    return merged;
   }
 
   async reset() {

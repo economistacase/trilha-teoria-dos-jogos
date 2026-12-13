@@ -17,7 +17,7 @@ Site 100% estático (HTML + CSS + JavaScript puro, sem build), pronto para o **G
 | **2 · Intermediário** | Antecipando o Outro | Equilíbrio de Nash, simulador de pênalti com IA que aprende, jogo sequencial com indução reversa, tragédia dos comuns (lago), estudo de caso de vacinação, quiz |
 | **3 · Avançado Aplicado** | Estratégia no Mundo Real | Jogos repetidos contra 5 perfis de IA + torneio de Axelrod, sinalização (feirão de carros), compromisso crível ("queimar os navios"), Desafio Final com Perfil Estratégico, quiz |
 
-**Gamificação:** pontos, 15 medalhas, níveis (Curioso → Mestre dos Jogos), barra de progresso geral, desbloqueio sequencial de módulos — tudo salvo no `localStorage` do navegador. Em **Conquistas** há um “Modo livre” (libera tudo, útil para professores) e o botão para apagar o progresso.
+**Gamificação:** pontos, 15 medalhas, níveis (Curioso → Mestre dos Jogos), barra de progresso geral, desbloqueio sequencial de módulos — tudo salvo no `localStorage` do navegador e, com a planilha conectada, também na conta da pessoa (login por e-mail + código). Em **Conquistas** há um “Modo livre” (libera tudo, útil para professores) e o botão para apagar o progresso.
 
 ---
 
@@ -145,14 +145,17 @@ Ajuste números (rodadas, chances da IA, payoffs, estoque do lago, carros do fei
 
 ## Cadastro de usuários (planilha Google)
 
-Antes de acessar a trilha, cada pessoa preenche um cadastro: **nome, e-mail, formação, área, ocupação** (obrigatórios), **instituição, cidade/UF, como conheceu** (opcionais), aceite de novidades e o **consentimento LGPD** (obrigatório). O cadastro aparece uma vez por navegador.
+Antes de acessar a trilha, cada pessoa preenche um cadastro: **nome, e-mail, formação, área, ocupação** (obrigatórios), **instituição, cidade/UF, como conheceu** (opcionais), aceite de novidades e o **consentimento LGPD** (obrigatório).
+
+**Login por e-mail + código.** Quem já tem cadastro clica em **“Já tenho cadastro”**, digita o e-mail e recebe um **código de 6 dígitos** (vale 10 minutos). Não há senha. Ao entrar, o progresso salvo na conta volta: dá para começar no computador e continuar no celular. Regras de segurança: no máximo 5 tentativas por código, 1 pedido por minuto e 5 por hora para cada e-mail. Um cadastro novo com um e-mail que já existe **não sobrescreve nada**: o site leva a pessoa para o login.
 
 Os dados vão para uma **planilha Google sua**, em duas abas criadas automaticamente:
 
 | Aba | O que registra |
 |---|---|
-| **Cadastros** | **uma linha por pessoa (e-mail)**. Se a pessoa se cadastrar de novo (após sair ou em outro aparelho) ou editar os dados, a linha dela é atualizada. As colunas “Última atualização”, “Nº de envios” e “Outros IDs” mostram o histórico. |
+| **Cadastros** | **uma linha por pessoa (e-mail)**. Quando a pessoa edita os dados, a linha dela é atualizada. As colunas “Última atualização”, “Nº de envios” e “Outros IDs” mostram o histórico. |
 | **Progresso** | módulo concluído, trilha concluída e o Perfil Estratégico do Desafio Final, com a pontuação |
+| **Contas** | a chave de acesso de cada pessoa e o progresso salvo (JSON). É usada pelo login. Pode consultar, mas **não edite à mão**. |
 
 ### Ligar a planilha (uma vez, ~5 minutos)
 
@@ -169,17 +172,19 @@ Os dados vão para uma **planilha Google sua**, em duas abas criadas automaticam
    ```
 7. Publique (`git add . && git commit -m "Liga cadastro" && git push`). Faça um cadastro de teste no site; a linha aparece na aba **Cadastros** em segundos.
 
-> **Atualizar o script** (ex.: depois de uma melhoria no `Codigo.gs`): no Apps Script, substitua todo o código pelo novo e salve. Depois vá em **Implantar → Gerenciar implantações → ✏️ Editar → Versão: “Nova versão” → Implantar**. A URL continua a mesma, então não é preciso mexer no site.
+8. **Autorize o envio dos códigos de login:** no editor do Apps Script, escolha a função `autorizarEmail` na lista do topo e clique em **▶ Executar**. Aceite a permissão “Enviar e-mail como você”. Você recebe um e-mail de teste.
+
+> **Atualizar o script** (ex.: depois de uma melhoria no `Codigo.gs`): no Apps Script, substitua todo o código pelo novo e salve. Se a nova versão pedir uma permissão nova (como o envio de e-mails), rode `autorizarEmail` uma vez. Depois vá em **Implantar → Gerenciar implantações → ✏️ Editar → Versão: “Nova versão” → Implantar**. A URL continua a mesma, então não é preciso mexer no site.
 >
 > **Juntar cadastros duplicados antigos:** no editor do Apps Script, escolha a função `mesclarDuplicados` na lista do topo e clique em **▶ Executar** (uma vez só). Ela mantém uma linha por e-mail, com os dados mais recentes.
-
-> Se você alterar o `Codigo.gs` depois, use **Implantar → Gerenciar implantações → Editar → Nova versão**. Assim a URL continua a mesma.
 
 ### Observações
 
 - **Enquanto `endpoint` estiver vazio**, o cadastro funciona normalmente, mas fica só no navegador da pessoa e nada é enviado.
 - Em `data/config.js` você também pode desligar o cadastro (`required: false`), desligar o registro de progresso (`trackProgress: false`), informar um e-mail de contato para pedidos de exclusão (`contactEmail`) e editar as opções das listas.
-- A pessoa pode ver e editar os próprios dados na página **Conquistas → Seu cadastro**.
+- A pessoa pode ver e editar os próprios dados na página **Conquistas → Seu cadastro**. Lá também ficam o botão **Sair** e, para quem se cadastrou antes do login existir, o botão **Confirmar e-mail**, que ativa o salvamento do progresso na conta.
+- **Limite de e-mails:** uma conta Gmail comum envia cerca de **100 e-mails por dia** pelo Apps Script (Google Workspace: ~1.500). Só o login por código gasta essa cota. Cadastro, progresso e acesso normal não gastam. Se a cota acabar, o site avisa “tente novamente amanhã”, e quem já está conectado continua usando normalmente.
+- Os códigos ficam guardados no servidor só como *hash*, por 10 minutos. A chave de acesso fica no navegador da pessoa e na aba **Contas**. Se você apagar a linha de alguém em **Contas**, o próximo login cria uma chave nova; o progresso salvo dessa pessoa se perde, mas o do navegador dela é reenviado.
 - É um “portão leve”: como o site é estático, quem tiver conhecimento técnico consegue pular o cadastro. Para saber quem acessa, isso é suficiente. Pelo mesmo motivo, a URL do script fica visível no código, e alguém poderia enviar dados falsos para a planilha. O script limita o tamanho dos textos e neutraliza fórmulas.
 - **LGPD:** o formulário pede consentimento explícito e exibe um aviso de privacidade. Guarde a planilha com acesso restrito e atenda pedidos de exclusão quando receber.
 

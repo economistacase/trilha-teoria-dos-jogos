@@ -448,6 +448,22 @@
 .data-row dt { font-size: var(--fs-xs); color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
 .data-row dd { margin: 0; font-weight: 600; word-break: break-word; }
 
+/* Login por código */
+.reg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; padding: 0.3rem; margin-bottom: 1.25rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); }
+.reg-tab { font: inherit; font-weight: 700; font-size: var(--fs-sm); padding: 0.6rem 0.75rem; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer; }
+.reg-tab.is-active { background: var(--surface); color: var(--brand); box-shadow: var(--shadow-sm); }
+.reg-tab:focus-visible { outline: 3px solid rgba(124, 58, 237, 0.35); outline-offset: 1px; }
+.login-form { max-width: 420px; }
+.login-form p { margin: 0; }
+.field input.code-input { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.45em; text-align: center; font-variant-numeric: tabular-nums; max-width: 260px; }
+.field input[readonly] { background: var(--bg); color: var(--muted); }
+.form-status.is-error { color: var(--bad); font-weight: 600; }
+.form-status.is-ok { color: var(--ok); font-weight: 600; }
+.form-status.is-info { color: var(--brand); font-weight: 600; }
+.sync-status { margin: 0 0 1rem; padding: 0.6rem 0.9rem; border-radius: var(--r-md); font-size: var(--fs-sm); }
+.sync-status.is-on { background: var(--ok-soft); color: #14532d; }
+.sync-status.is-off { background: var(--brand-soft); color: var(--ink-2); }
+
 @media (max-width: 860px) {
   .page--register { grid-template-columns: minmax(0, 1fr); }
   .register-intro { padding-top: 0; }

@@ -33,8 +33,10 @@ export function createRouter(outlet, { onRoute } = {}) {
     try {
       if (!isRegistered()) {
         // Portão de cadastro: qualquer rota mostra o formulário; depois segue para a rota pedida.
-        view = renderRegister(() => {
-          toast({ icon: "👋", title: `Bem-vindo(a), ${firstName()}!`, text: "Cadastro concluído. Boa trilha!" });
+        view = renderRegister((tipo) => {
+          toast(tipo === "login"
+            ? { icon: "👋", title: `Bem-vindo(a) de volta, ${firstName()}!`, text: "Seu progresso foi recuperado." }
+            : { icon: "👋", title: `Bem-vindo(a), ${firstName()}!`, text: "Cadastro concluído. Boa trilha!" });
           lastPath = null;
           render();
         });

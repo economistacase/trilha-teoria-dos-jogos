@@ -6,7 +6,7 @@ import { store } from "./core/store.js";
 import { overallProgress, currentRank } from "./core/trail.js";
 import { achievements } from "../data/achievements.js";
 import { createRouter } from "./router.js";
-import { initRegistration, firstName } from "./core/registration.js";
+import { initRegistration, firstName, scheduleSync } from "./core/registration.js";
 
 function buildHeader() {
   const points = h("strong", null, "0");
@@ -65,6 +65,7 @@ async function boot() {
   ui.update();
 
   store.addEventListener("change", ui.update);
+  store.addEventListener("change", () => scheduleSync(store.state)); // salva na conta (se houver)
   store.addEventListener("achievement", (e) => achievementToast(e.detail));
 
   const router = createRouter(outlet, { onRoute: ui.setActive });

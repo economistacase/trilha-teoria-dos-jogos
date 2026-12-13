@@ -1,14 +1,14 @@
 // js/pages/profile.js — Conquistas, pontuação, perfil estratégico e ajustes.
 
-import { h, pct } from "../ui/dom.js";
+import { h, pct, put } from "../ui/dom.js";
 import { achievements, ranks } from "../../data/achievements.js";
 import { modules } from "../../data/modules.js";
 import { getCaseById } from "../../data/cases.js";
 import { store } from "../core/store.js";
 import { moduleProgress, overallProgress, currentRank } from "../core/trail.js";
 import { toast } from "../ui/toast.js";
-import { getProfile, forgetProfile } from "../core/registration.js";
-import { createRegistrationForm } from "./register.js";
+import { getProfile, forgetProfile, hasCloudSync, loginAvailable, flushSync } from "../core/registration.js";
+import { createRegistrationForm, createLoginForm } from "./register.js";
 
 export function renderProfile(navigate) {
   const { rank, next } = currentRank();
@@ -76,7 +76,7 @@ export function renderProfile(navigate) {
         type: "button",
         class: "btn btn--danger",
         onClick: async () => {
-          if (!confirm("Apagar todo o progresso, pontos e medalhas deste navegador?")) return;
+          if (!confirm(hasCloudSync() ? "Apagar todo o progresso, pontos e medalhas? Isso vale também para a sua conta (outros aparelhos)." : "Apagar todo o progresso, pontos e medalhas deste navegador?")) return;
           await store.reset();
           toast({ icon: "🧹", title: "Progresso apagado" });
           navigate("#/");
@@ -92,24 +92,57 @@ function profilePanel(navigate) {
   if (!p) return h("p", { class: "muted" }, "Cadastro não exigido nesta versão.");
 
   const row = (label, value) => value && h("div", { class: "data-row" }, h("dt", null, label), h("dd", null, value));
+  const cloud = hasCloudSync();
+  const canLogin = loginAvailable();
+
+  const logout = async () => {
+    const msg = cloud
+      ? "Sair desta conta neste navegador?\n\nSeu progresso continua salvo na sua conta. Para voltar, use “Já tenho cadastro” e o código enviado ao seu e-mail."
+      : canLogin
+        ? "Atenção: seu progresso ainda NÃO está salvo na sua conta e será apagado deste navegador.\n\nPara não perdê-lo, cancele e clique em “Confirmar e-mail”. Sair mesmo assim?"
+        : "Sair deste navegador? O cadastro e o progresso salvos aqui serão apagados.";
+    if (!confirm(msg)) return;
+    if (cloud) {
+      const r = await flushSync({ state: store.state });
+      if (!r.ok && !confirm("Não conseguimos salvar seus últimos passos na conta (sem conexão?). Sair mesmo assim?")) return;
+    }
+    await forgetProfile();
+    await store.reset();
+    navigate("#/");
+  };
+
   const view = () => {
-    panel.replaceChildren(
+    put(panel,
+      h("p", { class: `sync-status ${cloud ? "is-on" : "is-off"}` },
+        cloud
+          ? ["☁️ ", h("strong", null, "Progresso salvo na sua conta."), " Entre em outro aparelho com seu e-mail para continuar de onde parou."]
+          : canLogin
+            ? ["💻 ", h("strong", null, "Progresso salvo só neste navegador."), " Confirme seu e-mail para salvá-lo na sua conta e usar em outros aparelhos."]
+            : ["💻 Progresso salvo neste navegador."]
+      ),
       h("dl", { class: "data-list" },
         [row("Nome", p.nome), row("E-mail", p.email), row("Formação", p.formacao), row("Área", p.area), row("Ocupação", p.ocupacao),
          row("Instituição", p.instituicao), row("Cidade/UF", p.cidade), row("Novidades por e-mail", p.novidades ? "Sim" : "Não")].filter(Boolean)
       ),
       h("div", { class: "btn-row" },
+        !cloud && canLogin && h("button", { type: "button", class: "btn btn--primary", onClick: confirmEmail }, "Confirmar e-mail"),
         h("button", { type: "button", class: "btn btn--secondary", onClick: edit }, "Editar cadastro"),
-        h("button", {
-          type: "button",
-          class: "btn btn--ghost",
-          onClick: async () => {
-            if (!confirm("Remover seu cadastro deste navegador? Você precisará se cadastrar de novo para acessar a trilha.")) return;
-            await forgetProfile();
-            navigate("#/");
-          }
-        }, "Sair deste navegador")
+        h("button", { type: "button", class: "btn btn--ghost", onClick: logout }, "Sair")
       )
+    );
+  };
+
+  const confirmEmail = () => {
+    put(panel,
+      h("h3", null, "Confirmar e-mail"),
+      createLoginForm({
+        email: p.email,
+        onDone: () => {
+          toast({ icon: "☁️", title: "E-mail confirmado", text: "Seu progresso agora fica salvo na sua conta." });
+          navigate("#/conquistas");
+        }
+      }),
+      h("button", { type: "button", class: "btn btn--ghost", onClick: view }, "Cancelar")
     );
   };
   const edit = () => {
