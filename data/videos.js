@@ -64,13 +64,13 @@ export const videosByModule = {
   modulo3: [
     {
       id: "m3-vid-1",
-      title: "Estratégia Tit for Tat: Olho por Olho, Dente por Dente",
+      title: "Cooperação: Teoria dos Jogos",
       channel: "Finanças 101",
-      youtubeId: "XFUwg5zMCIA",
-      duration: "21 min (Bônus)",
+      youtubeId: "gKiwFTCxHZw",
+      duration: "9 min",
       language: "PT-BR",
       summary:
-        "Vídeo de encerramento sobre jogos repetidos: como a estratégia 'Olho por Olho' (Tit-for-Tat), que começa cooperando e depois copia a jogada do outro, pode levar à cooperação entre competidores no longo prazo."
+        "Vídeo de encerramento sobre jogos repetidos: o que favorece e o que atrapalha a cooperação entre concorrentes, como histórico, reputação e punição. É a mesma lógica do jogo repetido da primeira etapa deste módulo."
     }
   ]
 };
