@@ -88,7 +88,8 @@ export function createRegistrationForm({ onSaved, onExisting, update = false } =
       h("summary", null, "Aviso de privacidade (LGPD)"),
       h("p", null, "Os dados informados são usados apenas para o autor conhecer o público da trilha e acompanhar o progresso de forma agregada (módulos concluídos e perfil do Desafio Final). Eles não são vendidos nem compartilhados com terceiros."),
       h("p", null, "Os dados ficam armazenados numa planilha privada do autor e uma cópia fica salva neste navegador. Seu progresso (etapas, pontos e medalhas) também é guardado nessa planilha, para você continuar em outro aparelho. Você pode pedir a correção ou exclusão dos seus dados a qualquer momento", CONTACT ? [" pelo e-mail ", h("a", { href: `mailto:${CONTACT}` }, CONTACT), "."] : " entrando em contato com o autor."),
-      h("p", null, "Base legal: consentimento (art. 7º, I, da Lei 13.709/2018).")
+      h("p", null, "Base legal: consentimento (art. 7º, I, da Lei 13.709/2018)."),
+      h("p", null, h("a", { href: "#/privacidade", target: "_blank", rel: "noopener" }, "Ler a Política de Privacidade completa ↗"))
     ),
     h("div", { class: "form-actions" }, submit, status)
   );

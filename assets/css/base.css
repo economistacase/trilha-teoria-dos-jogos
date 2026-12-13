@@ -182,6 +182,8 @@ strong { font-weight: 700; }
 }
 .app-footer p { margin: 0.2rem 0; }
 .app-credit { font-size: var(--fs-sm); color: var(--ink-2); }
+.app-disclaimer { max-width: 62ch; margin-inline: auto !important; line-height: 1.5; }
+.app-footer a { color: var(--brand); font-weight: 600; }
 .page { animation: page-in 380ms var(--ease); }
 @keyframes page-in {
   from { opacity: 0; transform: translateY(8px); }

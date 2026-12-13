@@ -186,7 +186,7 @@ Os dados vão para uma **planilha Google sua**, em duas abas criadas automaticam
 - **Limite de e-mails:** uma conta Gmail comum envia cerca de **100 e-mails por dia** pelo Apps Script (Google Workspace: ~1.500). Só o login por código gasta essa cota. Cadastro, progresso e acesso normal não gastam. Se a cota acabar, o site avisa “tente novamente amanhã”, e quem já está conectado continua usando normalmente.
 - Os códigos ficam guardados no servidor só como *hash*, por 10 minutos. A chave de acesso fica no navegador da pessoa e na aba **Contas**. Se você apagar a linha de alguém em **Contas**, o próximo login cria uma chave nova; o progresso salvo dessa pessoa se perde, mas o do navegador dela é reenviado.
 - É um “portão leve”: como o site é estático, quem tiver conhecimento técnico consegue pular o cadastro. Para saber quem acessa, isso é suficiente. Pelo mesmo motivo, a URL do script fica visível no código, e alguém poderia enviar dados falsos para a planilha. O script limita o tamanho dos textos e neutraliza fórmulas.
-- **LGPD:** o formulário pede consentimento explícito e exibe um aviso de privacidade. Guarde a planilha com acesso restrito e atenda pedidos de exclusão quando receber.
+- **LGPD:** o formulário pede consentimento explícito e exibe um aviso de privacidade. A **Política de Privacidade** completa fica em `#/privacidade` (link no rodapé e no cadastro; abre mesmo sem cadastro). Ela será exigida pelas lojas quando virar app. O texto fica em [`js/pages/privacy.js`](js/pages/privacy.js): ao mudar algo, atualize a data no topo do arquivo. O rodapé traz também o aviso de conteúdo educativo. Guarde a planilha com acesso restrito e atenda pedidos de exclusão quando receber.
 
 ---
 

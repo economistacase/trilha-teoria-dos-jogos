@@ -4,11 +4,13 @@
 //   #/modulo/:id/:n        → etapa n (1, 2, 3…)
 //   #/modulo/:id/fim       → módulo concluído
 //   #/conquistas           → conquistas e ajustes
+//   #/privacidade          → Política de Privacidade (sem exigir cadastro)
 
 import { renderHome } from "./pages/home.js";
 import { renderModule } from "./pages/module.js";
 import { renderProfile } from "./pages/profile.js";
 import { renderRegister } from "./pages/register.js";
+import { renderPrivacy } from "./pages/privacy.js";
 import { isRegistered, firstName } from "./core/registration.js";
 import { toast } from "./ui/toast.js";
 
@@ -31,7 +33,8 @@ export function createRouter(outlet, { onRoute } = {}) {
     const parts = path.split("/").filter(Boolean);
     let view;
     try {
-      if (!isRegistered()) {
+      if (parts[0] === "privacidade") view = renderPrivacy(); // aberta a todos, mesmo sem cadastro
+      else if (!isRegistered()) {
         // Portão de cadastro: qualquer rota mostra o formulário; depois segue para a rota pedida.
         view = renderRegister((tipo) => {
           toast(tipo === "login"
